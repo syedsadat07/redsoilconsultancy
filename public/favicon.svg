@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rs-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D46045" />
+      <stop offset="100%" stop-color="#A83E26" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#rs-bg)" />
+  <!-- Architectural gable & interior portal -->
+  <path
+    d="M17 31L32 17L47 31"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M22 27.5V40M42 27.5V40"
+    stroke="#FFFFFF"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M28.5 40V31.5C28.5 29.6 30.1 28 32 28C33.9 28 35.5 29.6 35.5 31.5V40"
+    stroke="#F7DFD8"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- Layered red soil strata waves at base -->
+  <path
+    d="M15 43.5C21 41.2 26.5 41.2 32 43.5C37.5 45.8 43 45.8 49 43.5"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M18 49.5C23.5 47.6 28 47.6 32 49.5C36 51.4 40.5 51.4 46 49.5"
+    stroke="#F7DFD8"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>
