@@ -22,9 +22,58 @@ import { ProjectsPage } from './pages/ProjectsPage';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
+}
+
+/** Fades/slides each top-level page section into view as it scrolls on screen. */
+function ScrollReveal() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('main section'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+    );
+    targets.forEach((el, i) => {
+      // Leave the first (above-the-fold) section alone so the page never loads blank.
+      if (i === 0) return;
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [pathname]);
+  return null;
+}
+
+/** Thin progress bar at the top showing how far down the page you are. */
+function ScrollProgress() {
+  useEffect(() => {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return <div id="scroll-progress" className="scroll-progress" aria-hidden="true" />;
 }
 
 export function App() {
@@ -35,6 +84,8 @@ export function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <ScrollReveal />
+        <ScrollProgress />
         <div className="min-h-screen flex bg-[#FFFFFF] text-[#161616]">
           <Navbar
             collapsed={sidebarCollapsed}
